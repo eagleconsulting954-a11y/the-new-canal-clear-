@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-start: 2, 6, 23;
+  --bg-end: 15, 23, 42;
+}
+
+body {
+  background: linear-gradient(
+    160deg,
+    rgb(var(--bg-start)) 0%,
+    rgb(var(--bg-end)) 100%
+  );
+  min-height: 100vh;
+}
