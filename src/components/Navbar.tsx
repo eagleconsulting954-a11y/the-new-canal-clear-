@@ -8,7 +8,19 @@ export function Navbar() {
           <span className="text-2xl">⚓</span>
           <span className="text-white font-bold text-xl tracking-tight">CanalClear</span>
         </Link>
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-5">
+          <Link
+            href="/demo"
+            className="text-slate-400 hover:text-white transition-colors text-sm font-medium hidden sm:block"
+          >
+            Demo
+          </Link>
+          <Link
+            href="/dashboard"
+            className="text-slate-400 hover:text-white transition-colors text-sm font-medium hidden sm:block"
+          >
+            Dashboard
+          </Link>
           <Link
             href="/pricing"
             className="text-slate-400 hover:text-white transition-colors text-sm font-medium hidden sm:block"
@@ -17,7 +29,7 @@ export function Navbar() {
           </Link>
           <Link
             href="https://canalclear.org/knowledge-base"
-            className="text-slate-400 hover:text-white transition-colors text-sm font-medium hidden sm:block"
+            className="text-slate-400 hover:text-white transition-colors text-sm font-medium hidden md:block"
           >
             Docs
           </Link>
