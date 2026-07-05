@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Add Project{% endblock %}
+{% block content %}
+  <h1>Add Project</h1>
+  <form class="stack-form" method="post">
+    <label>Project name
+      <input type="text" name="name" required>
+    </label>
+
+    <label>Jurisdiction
+      <select name="jurisdiction" id="jurisdiction" required>
+        {% for j in jurisdictions %}
+          <option value="{{ j }}">{{ j }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Permit type
+      <select name="permit_type" id="permit_type" required></select>
+    </label>
+
+    <label>Submission date
+      <input type="date" name="submission_date" required>
+    </label>
+
+    <label>Status
+      <select name="status" required>
+        {% for s in statuses %}
+          <option value="{{ s }}">{{ s }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <button type="submit">Add Project</button>
+  </form>
+
+  <script>
+    const jurisdictions = {{ jurisdictions | tojson }};
+    const jurisdictionSelect = document.getElementById('jurisdiction');
+    const permitTypeSelect = document.getElementById('permit_type');
+
+    function refreshPermitTypes() {
+      const permitTypes = jurisdictions[jurisdictionSelect.value] || [];
+      permitTypeSelect.innerHTML = '';
+      permitTypes.forEach(function (pt) {
+        const opt = document.createElement('option');
+        opt.value = pt;
+        opt.textContent = pt;
+        permitTypeSelect.appendChild(opt);
+      });
+    }
+
+    jurisdictionSelect.addEventListener('change', refreshPermitTypes);
+    refreshPermitTypes();
+  </script>
+{% endblock %}

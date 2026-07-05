@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Add Bid{% endblock %}
+{% block content %}
+  <h1>Add Bid</h1>
+  <form class="stack-form" method="post">
+    <label>Trade package (existing)
+      <select name="trade_package">
+        <option value="">-- select existing --</option>
+        {% for pkg in packages %}
+          <option value="{{ pkg }}">{{ pkg }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>Or new trade package name
+      <input type="text" name="new_trade_package" placeholder="e.g. Plumbing - Maple Commons Retail">
+    </label>
+
+    <label>Subcontractor name
+      <input type="text" name="subcontractor_name" required>
+    </label>
+
+    <fieldset>
+      <legend>Scope line items</legend>
+      <div id="line-items">
+        <div class="line-item-row">
+          <input type="text" name="line_item_description" placeholder="Description (e.g. Branch Circuit Wiring)">
+          <input type="number" step="0.01" name="line_item_amount" placeholder="Amount ($)">
+        </div>
+      </div>
+      <button type="button" id="add-line-item">+ Add line item</button>
+    </fieldset>
+
+    <label>Exclusions (one per line)
+      <textarea name="exclusions" rows="4" placeholder="Generator connection&#10;Utility company fees"></textarea>
+    </label>
+
+    <button type="submit">Submit Bid</button>
+  </form>
+
+  <script>
+    document.getElementById('add-line-item').addEventListener('click', function () {
+      const container = document.getElementById('line-items');
+      const row = document.createElement('div');
+      row.className = 'line-item-row';
+      row.innerHTML = '<input type="text" name="line_item_description" placeholder="Description">' +
+        '<input type="number" step="0.01" name="line_item_amount" placeholder="Amount ($)">';
+      container.appendChild(row);
+    });
+  </script>
+{% endblock %}

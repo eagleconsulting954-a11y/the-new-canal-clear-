@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Permit Status Board{% endblock %}
+{% block content %}
+  <div class="page-header">
+    <h1>Permit Status Board</h1>
+    <div class="actions">
+      <a class="button" href="{{ url_for('add_project') }}">+ Add Project</a>
+    </div>
+  </div>
+
+  <form class="inline-form" action="{{ url_for('upload_projects_csv') }}" method="post" enctype="multipart/form-data">
+    <label>Bulk upload CSV (name, jurisdiction, permit_type, submission_date, status):</label>
+    <input type="file" name="csv_file" accept=".csv" required>
+    <button type="submit">Upload</button>
+  </form>
+
+  <p class="hint">Sorted by delay risk (most delayed first). Typical timelines are placeholder values — see README for caveats.</p>
+
+  <table class="board">
+    <thead>
+      <tr>
+        <th>Risk</th>
+        <th>Project</th>
+        <th>Jurisdiction</th>
+        <th>Permit Type</th>
+        <th>Submitted</th>
+        <th>Status</th>
+        <th>Elapsed / Typical (days)</th>
+        <th>Est. Schedule Impact</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in projects %}
+      <tr class="risk-row risk-{{ p.risk_level | lower | replace(' ', '-') }}">
+        <td><span class="risk-pill risk-{{ p.risk_level | lower | replace(' ', '-') }}">{{ p.risk_level }}</span></td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.jurisdiction }}</td>
+        <td>{{ p.permit_type }}</td>
+        <td>{{ p.submission_date }}</td>
+        <td>{{ p.status }}</td>
+        <td>
+          {% if p.typical_days %}
+            {{ p.elapsed_days }} / {{ p.typical_days }}
+            {% if p.risk_ratio %} ({{ (p.risk_ratio * 100) | round | int }}%){% endif %}
+          {% else %}
+            {{ p.elapsed_days }} / unknown
+          {% endif %}
+        </td>
+        <td>
+          {% if p.schedule_impact_days and p.schedule_impact_days > 0 %}
+            <strong>+{{ p.schedule_impact_days }} days</strong>
+          {% else %}
+            &mdash;
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

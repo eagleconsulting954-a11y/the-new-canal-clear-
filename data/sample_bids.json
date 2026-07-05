@@ -1,0 +1,52 @@
+{
+  "trade_package": "Electrical - Riverside Mixed-Use",
+  "bids": [
+    {
+      "subcontractor_name": "Voltage Dynamics Inc.",
+      "line_items": [
+        {"description": "Service Entrance & Panels", "amount": 185000},
+        {"description": "Branch Circuit Wiring", "amount": 420000},
+        {"description": "Lighting Fixtures & Controls", "amount": 210000},
+        {"description": "Fire Alarm Rough-In", "amount": 95000},
+        {"description": "Low Voltage / Data Cabling", "amount": 60000},
+        {"description": "Site Lighting", "amount": 45000}
+      ],
+      "exclusions": ["Generator connection", "Utility company fees"]
+    },
+    {
+      "subcontractor_name": "Ampere Electric Co.",
+      "line_items": [
+        {"description": "Service Entrance & Panels", "amount": 178000},
+        {"description": "Branch Circuit Wiring", "amount": 405000},
+        {"description": "Lighting Fixtures & Controls", "amount": 205000},
+        {"description": "Fire Alarm Rough-In", "amount": 98000},
+        {"description": "Low Voltage / Data Cabling", "amount": 58000},
+        {"description": "Site Lighting", "amount": 47000}
+      ],
+      "exclusions": ["Utility company fees"]
+    },
+    {
+      "subcontractor_name": "BrightPath Electrical",
+      "line_items": [
+        {"description": "Service Entrance & Panels", "amount": 190000},
+        {"description": "Branch Circuit Wiring", "amount": 415000},
+        {"description": "Lighting Fixtures & Controls", "amount": 215000},
+        {"description": "Fire Alarm Rough-In", "amount": 97000},
+        {"description": "Site Lighting", "amount": 82000}
+      ],
+      "exclusions": ["Low voltage / data cabling (by others)", "Generator connection"]
+    },
+    {
+      "subcontractor_name": "Current State Electric",
+      "line_items": [
+        {"description": "Service Entrance & Panels", "amount": 183000},
+        {"description": "Branch Circuit Wiring", "amount": 290000},
+        {"description": "Lighting Fixtures & Controls", "amount": 208000},
+        {"description": "Fire Alarm Rough-In", "amount": 96000},
+        {"description": "Low Voltage / Data Cabling", "amount": 61000},
+        {"description": "Site Lighting", "amount": 44000}
+      ],
+      "exclusions": ["Fire alarm final testing/certification", "Utility company fees"]
+    }
+  ]
+}

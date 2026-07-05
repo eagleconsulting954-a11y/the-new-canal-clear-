@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Permit & Bid Management Agent{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Permit &amp; Bid Management Agent <span class="badge">prototype</span></div>
+    <nav>
+      <a href="{{ url_for('permit_board') }}">Permit Board</a>
+      <a href="{{ url_for('bid_board') }}">Bid Leveling</a>
+    </nav>
+  </header>
+  <main class="content">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    Synthetic prototype data only. Jurisdiction timelines are placeholders — see README.
+  </footer>
+</body>
+</html>

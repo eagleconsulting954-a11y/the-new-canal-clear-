@@ -1,0 +1,87 @@
+{
+  "_disclaimer": "All typical_review_days values below are PLACEHOLDER estimates loosely modeled on common U.S. municipal permit review windows. They have NOT been verified against any real jurisdiction. Confirm actual timelines with each permitting office before relying on this data for real scheduling decisions.",
+
+  "City of Rivertown": {
+    "Building Permit": {
+      "typical_review_days": 30,
+      "verified": false,
+      "source": "PLACEHOLDER - needs real per-jurisdiction verification"
+    },
+    "Electrical Permit": {
+      "typical_review_days": 14,
+      "verified": false,
+      "source": "PLACEHOLDER - needs real per-jurisdiction verification"
+    },
+    "Plumbing Permit": {
+      "typical_review_days": 14,
+      "verified": false,
+      "source": "PLACEHOLDER - needs real per-jurisdiction verification"
+    },
+    "Mechanical Permit": {
+      "typical_review_days": 14,
+      "verified": false,
+      "source": "PLACEHOLDER - needs real per-jurisdiction verification"
+    },
+    "Site/Grading Permit": {
+      "typical_review_days": 45,
+      "verified": false,
+      "source": "PLACEHOLDER - needs real per-jurisdiction verification"
+    }
+  },
+
+  "Maple County": {
+    "Building Permit": {
+      "typical_review_days": 60,
+      "verified": false,
+      "source": "PLACEHOLDER - needs real per-jurisdiction verification"
+    },
+    "Electrical Permit": {
+      "typical_review_days": 21,
+      "verified": false,
+      "source": "PLACEHOLDER - needs real per-jurisdiction verification"
+    },
+    "Plumbing Permit": {
+      "typical_review_days": 21,
+      "verified": false,
+      "source": "PLACEHOLDER - needs real per-jurisdiction verification"
+    },
+    "Mechanical Permit": {
+      "typical_review_days": 21,
+      "verified": false,
+      "source": "PLACEHOLDER - needs real per-jurisdiction verification"
+    },
+    "Site/Grading Permit": {
+      "typical_review_days": 75,
+      "verified": false,
+      "source": "PLACEHOLDER - needs real per-jurisdiction verification"
+    }
+  },
+
+  "Port Haven City": {
+    "Building Permit": {
+      "typical_review_days": 21,
+      "verified": false,
+      "source": "PLACEHOLDER - needs real per-jurisdiction verification"
+    },
+    "Electrical Permit": {
+      "typical_review_days": 10,
+      "verified": false,
+      "source": "PLACEHOLDER - needs real per-jurisdiction verification"
+    },
+    "Plumbing Permit": {
+      "typical_review_days": 10,
+      "verified": false,
+      "source": "PLACEHOLDER - needs real per-jurisdiction verification"
+    },
+    "Mechanical Permit": {
+      "typical_review_days": 10,
+      "verified": false,
+      "source": "PLACEHOLDER - needs real per-jurisdiction verification"
+    },
+    "Site/Grading Permit": {
+      "typical_review_days": 35,
+      "verified": false,
+      "source": "PLACEHOLDER - needs real per-jurisdiction verification"
+    }
+  }
+}

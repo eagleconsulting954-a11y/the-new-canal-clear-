@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Bid Leveling{% endblock %}
+{% block content %}
+  <div class="page-header">
+    <h1>Bid Leveling</h1>
+    <div class="actions">
+      <a class="button" href="{{ url_for('add_bid') }}">+ Add Bid</a>
+    </div>
+  </div>
+
+  {% if packages %}
+  <form class="inline-form" method="get">
+    <label>Trade package:</label>
+    <select name="trade_package" onchange="this.form.submit()">
+      {% for pkg in packages %}
+        <option value="{{ pkg }}" {% if pkg == selected %}selected{% endif %}>{{ pkg }}</option>
+      {% endfor %}
+    </select>
+  </form>
+  {% else %}
+    <p>No bids yet. <a href="{{ url_for('add_bid') }}">Add one</a>.</p>
+  {% endif %}
+
+  {% if table %}
+    <p class="hint">
+      Cells flagged <span class="tag outlier-high">high outlier</span> /
+      <span class="tag outlier-low">low outlier</span> deviate more than
+      {{ outlier_pct }}% from that line item's median bid.
+      <span class="tag missing">Missing scope</span> means the subcontractor did not price that item at all.
+    </p>
+
+    <div class="table-scroll">
+    <table class="board leveling">
+      <thead>
+        <tr>
+          <th>Scope Line Item</th>
+          {% for sub in table.subcontractors %}
+            <th>{{ sub }}</th>
+          {% endfor %}
+          <th>Median</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in table.rows %}
+        <tr>
+          <td>{{ row.description }}</td>
+          {% for sub in table.subcontractors %}
+            {% set cell = row.cells[sub] %}
+            <td class="{% if cell.missing %}cell-missing{% elif cell.outlier == 'high' %}cell-outlier-high{% elif cell.outlier == 'low' %}cell-outlier-low{% endif %}">
+              {% if cell.missing %}
+                <span class="tag missing">Missing scope</span>
+              {% else %}
+                ${{ '{:,.0f}'.format(cell.amount) }}
+                {% if cell.outlier == 'high' %}<span class="tag outlier-high">high</span>{% endif %}
+                {% if cell.outlier == 'low' %}<span class="tag outlier-low">low</span>{% endif %}
+              {% endif %}
+            </td>
+          {% endfor %}
+          <td>{% if row.median %}${{ '{:,.0f}'.format(row.median) }}{% else %}&mdash;{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr class="totals-row">
+          <td>Stated Bid Total</td>
+          {% for sub in table.subcontractors %}
+            <td>${{ '{:,.0f}'.format(table.totals[sub]) }}</td>
+          {% endfor %}
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+    </div>
+
+    <div class="exclusions">
+      <h2>Exclusions</h2>
+      <div class="exclusions-grid">
+        {% for sub in table.subcontractors %}
+          <div class="exclusion-card">
+            <h3>{{ sub }}</h3>
+            {% if table.exclusions[sub] %}
+              <ul>
+                {% for e in table.exclusions[sub] %}
+                  <li>{{ e }}</li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p class="muted">None stated.</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}
